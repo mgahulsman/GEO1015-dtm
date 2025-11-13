@@ -1,4 +1,4 @@
-from understand_chapter4.assignments import find_nearest_point
+from understand_chapter4.assignments.find_nearest_point import find_nearest_point
 from understand_chapter4.point import Point
 
 
