@@ -1,8 +1,7 @@
 from dataclasses import dataclass
-import math
 from typing import Iterable
 
-from understand_chapter4.errors import SamePointError
+from understand_chapter4.src.vector import Vector
 
 
 @dataclass
@@ -19,10 +18,35 @@ class Point:
             case _:
                 raise NotImplementedError
             
-    def dist_to_other(self, other: "Point") -> float:
-        if self == other:
-            raise SamePointError
-        return math.sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
+    def __sub__(self, other: object) -> "Point":
+        match other:
+            case Point():
+                dx = self.x - other.x
+                dy = self.y - other.y
+                return Point(dx, dy)
+            case _:
+                raise NotImplementedError
+
+    def squared_dist_to_other(self, other: "Point") -> float:
+        diff = self - other
+        return diff.x * diff.x + diff.y * diff.y
 
     def find_nearest_point(self, points: Iterable["Point"]) -> "Point":
-        return min(points, key=lambda other: self.dist_to_other(other))
+        return min(points, key=lambda other: self.squared_dist_to_other(other))
+    
+    def _normal_vector(self, other: "Point") -> "Vector":
+        n_vec = other - self
+        return Vector(n_vec.x, n_vec.y)
+    
+    def _midpoint(self, other: "Point") -> "Point":
+        x = (self.x + other.x) / 2
+        y = (self.y + other.y) / 2
+        return Point(x, y)
+    
+    def find_coefficient(self, other: "Point") -> float:
+        n_vec = self._normal_vector(other)
+        m_point = self._midpoint(other)
+        return n_vec.x * m_point.x + n_vec.y + m_point.y
+
+    
+print(Point(1,1).find_coefficient(Point(-1,1)))
