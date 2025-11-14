@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from typing import Iterable
 
+from understand_chapter4.src.line import Line
 from understand_chapter4.src.vector import Vector
 
 
@@ -47,7 +48,7 @@ class Point:
         m_point = self._midpoint(other)
         return n_vec.x * m_point.x + n_vec.y * m_point.y
     
-    def perpendicular_bisector(self, other: "Point") -> tuple[float, float, float]:
+    def perpendicular_bisector(self, other: "Point") -> Line:
         n_vec = self._normal_vector(other)
         coef = self._find_coefficient(other, n_vec)
-        return n_vec.x, n_vec.y, coef
+        return Line(n_vec.x, n_vec.y, coef)

@@ -1,5 +1,6 @@
 import math
 import pytest
+from understand_chapter4.src.line import Line
 from understand_chapter4.src.point import Point
 from understand_chapter4.src.vector import Vector
 
@@ -87,23 +88,15 @@ def test_find_coefficient():
 def test_bisector_simple_diagonal():
     p1 = Point(1.0, 1.0)
     p2 = Point(3.0, 3.0)
-    expected_A, expected_B, expected_C = 2.0, 2.0, 8.0
+    expected_line = Line(2.0, 2.0, 8.0)
+    perp_bisector = p1.perpendicular_bisector(p2)
     
-    A, B, C = p1.perpendicular_bisector(p2)
-    
-    assert math.isclose(A, expected_A)
-    assert math.isclose(B, expected_B)
-    assert math.isclose(C, expected_C)
-    print("Test 1 Passed: Simple diagonal bisector.")
+    assert expected_line == perp_bisector
 
 def test_bisector_horizontal_line():
     p1 = Point(1.0, 5.0)
     p2 = Point(5.0, 5.0)
+    expected_line = Line(4.0, 0.0, 12.0)
+    perp_bisector = p1.perpendicular_bisector(p2)
     
-    expected_A, expected_B, expected_C = 4.0, 0.0, 12.0
-    
-    A, B, C = p1.perpendicular_bisector(p2)
-    
-    assert math.isclose(A, expected_A)
-    assert math.isclose(B, expected_B)
-    assert math.isclose(C, expected_C)
+    assert perp_bisector == expected_line
