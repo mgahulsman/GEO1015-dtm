@@ -76,17 +76,17 @@ def test_normal_vector_reverse_direction():
     expected = Vector(-2.0, -2.0)
     assert p1._normal_vector(p2) == expected
 
-def test_find_coefficient_shows_bug():  
+def test_find_coefficient():  
     p1 = Point(0.0, 0.0)
     p2 = Point(4.0, 2.0)
+    n_vec = p1._normal_vector(p2)
     correct_C = 10.0 
     
-    assert math.isclose(p1._find_coefficient(p2), correct_C)
+    assert math.isclose(p1._find_coefficient(p2, n_vec), correct_C)
 
 def test_bisector_simple_diagonal():
     p1 = Point(1.0, 1.0)
     p2 = Point(3.0, 3.0)
-    
     expected_A, expected_B, expected_C = 2.0, 2.0, 8.0
     
     A, B, C = p1.perpendicular_bisector(p2)
