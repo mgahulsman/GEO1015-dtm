@@ -43,10 +43,12 @@ class Point:
         y = (self.y + other.y) / 2
         return Point(x, y)
     
-    def find_coefficient(self, other: "Point") -> float:
+    def _find_coefficient(self, other: "Point") -> float:
         n_vec = self._normal_vector(other)
         m_point = self._midpoint(other)
-        return n_vec.x * m_point.x + n_vec.y + m_point.y
-
+        return n_vec.x * m_point.x + n_vec.y * m_point.y
     
-print(Point(1,1).find_coefficient(Point(-1,1)))
+    def perpendicular_bisector(self, other: "Point") -> tuple[float, float, float]:
+        n_vec = self._normal_vector(other)
+        coef = self._find_coefficient(other)
+        return n_vec.x, n_vec.y, coef

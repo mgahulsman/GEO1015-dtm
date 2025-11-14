@@ -1,5 +1,7 @@
+import math
 import pytest
 from understand_chapter4.src.point import Point
+from understand_chapter4.src.vector import Vector
 
 
 def test_points_are_equal_if_coordinates_match():
@@ -37,3 +39,71 @@ def test_find_nearest_point_on_empty_list_raises_valueerror():
     target = Point(0, 0)
     with pytest.raises(ValueError):
         target.find_nearest_point([])
+
+def test_midpoint_simple_average():
+    p1 = Point(1.0, 1.0)
+    p2 = Point(5.0, 7.0)
+    expected = Point(3.0, 4.0)
+    assert p1._midpoint(p2) == expected
+
+def test_midpoint_with_negative_coordinates():
+    p1 = Point(-10.0, 5.0)
+    p2 = Point(2.0, -1.0)
+    expected = Point(-4.0, 2.0)
+    assert p1._midpoint(p2) == expected
+
+def test_midpoint_is_correct_for_same_point():
+    p1 = Point(3.5, -2.5)
+    p2 = Point(3.5, -2.5)
+    expected = Point(3.5, -2.5)
+    assert p1._midpoint(p2) == expected
+
+def test_normal_vector_horizontal_line():
+    p1 = Point(1.0, 1.0)
+    p2 = Point(5.0, 1.0)
+    expected = Vector(4.0, 0.0)
+    assert p1._normal_vector(p2) == expected
+
+def test_normal_vector_diagonal_line():
+    p1 = Point(1.0, 1.0)
+    p2 = Point(3.0, 3.0)
+    expected = Vector(2.0, 2.0)
+    assert p1._normal_vector(p2) == expected
+
+def test_normal_vector_reverse_direction():
+    p1 = Point(3.0, 3.0)
+    p2 = Point(1.0, 1.0)
+    expected = Vector(-2.0, -2.0)
+    assert p1._normal_vector(p2) == expected
+
+def test_find_coefficient_shows_bug():  
+    p1 = Point(0.0, 0.0)
+    p2 = Point(4.0, 2.0)
+    correct_C = 10.0 
+    
+    assert math.isclose(p1._find_coefficient(p2), correct_C)
+
+def test_bisector_simple_diagonal():
+    p1 = Point(1.0, 1.0)
+    p2 = Point(3.0, 3.0)
+    
+    expected_A, expected_B, expected_C = 2.0, 2.0, 8.0
+    
+    A, B, C = p1.perpendicular_bisector(p2)
+    
+    assert math.isclose(A, expected_A)
+    assert math.isclose(B, expected_B)
+    assert math.isclose(C, expected_C)
+    print("Test 1 Passed: Simple diagonal bisector.")
+
+def test_bisector_horizontal_line():
+    p1 = Point(1.0, 5.0)
+    p2 = Point(5.0, 5.0)
+    
+    expected_A, expected_B, expected_C = 4.0, 0.0, 12.0
+    
+    A, B, C = p1.perpendicular_bisector(p2)
+    
+    assert math.isclose(A, expected_A)
+    assert math.isclose(B, expected_B)
+    assert math.isclose(C, expected_C)
