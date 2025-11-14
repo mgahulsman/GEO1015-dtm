@@ -27,21 +27,6 @@
             },
             "console": "integratedTerminal",
             "python": "${workspaceFolder}\\geo1015_env\\Scripts\\python.exe"
-        },
-        {
-            "name": "Run pytest File (debugpy + venv)",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "pytest",
-            "args": [
-                "-q",
-                "${file}"
-            ],
-            "cwd": "${workspaceFolder}",
-            "env": {
-                "PYTHONPATH": "${workspaceFolder}"
-            },
-            "console": "integratedTerminal"
         }
     ]
 }
