@@ -1,6 +1,8 @@
 from dataclasses import dataclass
+from typing import Iterable, TYPE_CHECKING, Union
 
-from understand_chapter4.src.point import Point
+if TYPE_CHECKING:
+    from understand_chapter4.src.point import Point
 
 
 @dataclass
@@ -24,16 +26,29 @@ class Line:
                 raise NotImplementedError
             
     @staticmethod
-    def find_intersection(line1: "Line", line2: "Line") -> Point | None:     
-        determinant = line1.A * line2.B - line2.A * line1.B
+    def find_intersection(line1: "Line", line2: "Line") -> Union["Point", None]:   
+        from understand_chapter4.src.point import Point
+        determinant = line1.a * line2.b - line2.a * line1.b
         parrellel = determinant == 0 
         if parrellel:
             return None
+        
+        # ax + by = c
+        # ax = c - by
+        # x = (c - by) / a
+        # (c - by) / a = (f - ey) / d
+        # (c - by) = (f - ey) / d * 
 
-        determinant_x = line1.C * line2.B - line2.C * line1.B
-        determinant_y = line1.A * line2.C - line2.A * line1.C
+
+        # y = (c - ax) / b
+
+
+        determinant_x = line1.c * line2.b - line2.c * line1.b
+        determinant_y = line1.a * line2.c - line2.a * line1.c
 
         x = determinant_x / determinant
         y = determinant_y / determinant
 
         return Point(x, y)
+    
+Line.find_intersection(Line(1,1,1), Line(-1,-1,-1))

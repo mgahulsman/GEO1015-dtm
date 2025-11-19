@@ -51,4 +51,14 @@ class Point:
     def perpendicular_bisector(self, other: "Point") -> Line:
         n_vec = self._normal_vector(other)
         coef = self._find_coefficient(other, n_vec)
-        return Line(n_vec.x, n_vec.y, coef)
+        vertical = n_vec.y == 0
+        
+        # TODO: check code in debug mode and see if this is needed.
+        if vertical:
+            return Line(1, 0, self.x)
+
+        a = -n_vec.x / n_vec.y
+        b = 1
+        c = coef / n_vec.y
+
+        return Line(a, b, c)
